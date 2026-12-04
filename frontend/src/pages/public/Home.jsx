@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const departments = [
   ["01", "Foundation & Architecture", "The institutional foundation that connects every department, campus, user and university operation."],
   ["02", "Governance & Executive Administration", "Board governance, executive offices, institutional decisions, policies and strategic oversight."],
@@ -58,6 +60,8 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="site-shell">
       <style>{`
@@ -139,6 +143,30 @@ export default function App() {
         .brand-name { color: var(--vx-navy); font-size: 20px; font-weight: 800; letter-spacing: .12em; }
         .nav-links { display: flex; align-items: center; gap: 27px; color: #435365; font-size: 13px; font-weight: 600; }
         .nav-links a:hover { color: var(--vx-orange-dark); }
+
+        .mobile-menu-toggle {
+          display: none;
+          position: relative;
+          width: 42px;
+          height: 42px;
+          border: 1px solid #e1e8ee;
+          border-radius: 6px;
+          background: white;
+          color: var(--vx-navy);
+          cursor: pointer;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 5px;
+        }
+        .mobile-menu-toggle span {
+          display: block;
+          width: 19px;
+          height: 2px;
+          border-radius: 2px;
+          background: currentColor;
+        }
+        .mobile-menu { display: none; }
         .nav-actions { display: flex; align-items: center; gap: 19px; font-size: 13px; font-weight: 700; }
         .login-link { color: var(--vx-navy); }
         .button {
@@ -409,6 +437,34 @@ export default function App() {
           .topbar-right { display: none; }
           .nav-inner { min-height: 68px; }
           .nav-links { display: none; }
+          .nav-actions .button { display: none; }
+          .mobile-menu-toggle { display: flex; }
+          .mobile-menu {
+            width: min(100% - 34px, 540px);
+            margin: 0 auto;
+            padding: 0 0 16px;
+            flex-direction: column;
+            gap: 0;
+          }
+          .mobile-menu.is-open { display: flex; }
+          .mobile-menu a {
+            display: block;
+            padding: 13px 4px;
+            color: var(--vx-navy);
+            font-size: 14px;
+            font-weight: 600;
+            border-top: 1px solid #edf1f4;
+          }
+          .mobile-menu a:hover { color: var(--vx-orange-dark); }
+          .mobile-menu .mobile-menu-cta {
+            margin-top: 9px;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 5px;
+            background: var(--vx-orange);
+            color: white;
+            text-align: center;
+          }
           .nav-actions { gap: 12px; }
           .nav-actions .login-link { display: none; }
           .nav-actions .button { min-height: 41px; padding: 0 13px; font-size: 11px; }
@@ -470,10 +526,47 @@ export default function App() {
             <a href="#about">About</a>
           </nav>
           <div className="nav-actions">
-            <a className="login-link" href="#contact">Sign in</a>
+            <a className="login-link" href="/login">Sign in</a>
             <a className="button button-orange" href="#contact">Request a discussion <Arrow /></a>
           </div>
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(open => !open)}
+          >
+            {menuOpen ? (
+              <>
+                <span style={{ position: "absolute", top: 19, left: 10, transform: "rotate(45deg)" }} />
+                <span style={{ position: "absolute", top: 19, left: 10, transform: "rotate(-45deg)" }} />
+              </>
+            ) : (
+              <>
+                <span />
+                <span />
+                <span />
+              </>
+            )}
+          </button>
         </div>
+
+        <nav
+          id="mobile-navigation"
+          className={`mobile-menu ${menuOpen ? "is-open" : ""}`}
+          aria-label="Mobile navigation"
+        >
+          <a href="#platform" onClick={() => setMenuOpen(false)}>Platform</a>
+          <a href="#departments" onClick={() => setMenuOpen(false)}>Departments</a>
+          <a href="#institutions" onClick={() => setMenuOpen(false)}>Institutions</a>
+          <a href="#deployment" onClick={() => setMenuOpen(false)}>Deployment</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="/login" onClick={() => setMenuOpen(false)}>Sign in</a>
+          <a className="mobile-menu-cta" href="#contact" onClick={() => setMenuOpen(false)}>
+            Request a discussion <Arrow />
+          </a>
+        </nav>
       </header>
 
       <main>
