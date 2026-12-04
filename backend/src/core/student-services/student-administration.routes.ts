@@ -205,7 +205,7 @@ export const studentAdministrationRoutes: FastifyPluginAsync<Options> = async (a
   });
 
   app.patch('/api/v1/institutions/:institutionId/student-registers/:resourceType/:recordId/decision', async (request, reply) => {
-    const params = request.params as Data; const resource = resolveResource(String(params.resourceType));
+    const params = request.params as Data; let resource = resolveResource(String(params.resourceType));
     if (!resource || !validObjectId(params.recordId)) return reply.code(400).send({ success: false, code: 'INVALID_REGISTER_OR_RECORD' });
     let input: z.infer<typeof decisionSchema>; try { input = decisionSchema.parse(request.body); } catch (e) { return apiError(reply, e); }
     const permission = input.action === 'issue' ? 'student.documents.issue' : resource === 'graduation_clearance' ? 'student.graduation.clearance' : accessPermission(resource, true);

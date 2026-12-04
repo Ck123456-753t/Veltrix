@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, type Model } from 'mongoose';
+import mongoose, { Schema, model, type InferSchemaType, type Model } from 'mongoose';
 
 const tenant = { type: Schema.Types.ObjectId, ref: 'Institution', required: true, immutable: true };
 const campus = { type: Schema.Types.ObjectId, ref: 'Campus', default: null };
@@ -20,7 +20,10 @@ logbookSchema.index({ institutionId: 1, placementId: 1, weekStarting: 1 }, { uni
 const progressSchema = new Schema({ institutionId: tenant, placementId: { type: Schema.Types.ObjectId, ref: 'AttachmentPlacement', required: true }, logbookId: { type: Schema.Types.ObjectId, ref: 'AttachmentLogbook', default: null }, supervisorPersonId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, studentPersonId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, feedback: { type: String, required: true, trim: true, maxlength: 3000 }, rating: { type: Number, min: 1, max: 5 }, createdAt: { type: Date, default: Date.now } }, { timestamps: false, versionKey: false, strict: 'throw' });
 const assessmentSchema = new Schema({ institutionId: tenant, placementId: { type: Schema.Types.ObjectId, ref: 'AttachmentPlacement', required: true }, studentId: { type: Schema.Types.ObjectId, ref: 'StudentProfile', required: true }, assessorPersonId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, score: { type: Number, min: 0, max: 100, required: true }, outcome: { type: String, enum: ['pass', 'fail', 'incomplete'], required: true }, comments: { type: String, trim: true, maxlength: 3000 }, assessedAt: { type: Date, default: Date.now } }, { timestamps: true, versionKey: false, strict: 'throw' });
 assessmentSchema.index({ institutionId: 1, placementId: 1 }, { unique: true });
-function registered<T>(name: string, schema: Schema): Model<T> { return (mongoose.models[name] as Model<T> | undefined) ?? model<T>(name, schema); }
+function registered<TSchema extends Schema>(name: string, schema: TSchema): Model<InferSchemaType<TSchema>> {
+  return (mongoose.models[name] as Model<InferSchemaType<TSchema>> | undefined)
+    ?? model<InferSchemaType<TSchema>>(name, schema);
+}
 export const HostOrganisationModel = registered('HostOrganisation', hostSchema);
 export const AttachmentOpportunityModel = registered('AttachmentOpportunity', opportunitySchema);
 export const AttachmentEligibilityModel = registered('AttachmentEligibility', eligibilitySchema);

@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, type Model } from 'mongoose';
+import mongoose, { Schema, model, type InferSchemaType, type Model } from 'mongoose';
 
 const tenant = { type: Schema.Types.ObjectId, ref: 'Institution', required: true, immutable: true };
 const transitionSchema = new Schema({ institutionId: tenant, studentId: { type: Schema.Types.ObjectId, ref: 'StudentProfile', required: true }, personId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, status: { type: String, enum: ['initiated', 'eligibility_review', 'eligible', 'ineligible', 'graduation_pending', 'confirmed', 'registered'], default: 'initiated' }, eligibilityDecision: { type: String, trim: true, maxlength: 2000 }, checkedBy: { type: Schema.Types.ObjectId, ref: 'Person' }, officialGraduationReference: { type: String, trim: true, maxlength: 160 }, officialConfirmedBy: { type: Schema.Types.ObjectId, ref: 'Person' }, officialConfirmedAt: Date }, { timestamps: true, versionKey: false, strict: 'throw' });
@@ -13,7 +13,10 @@ const opportunityApplicationSchema = new Schema({ institutionId: tenant, opportu
 opportunityApplicationSchema.index({ institutionId: 1, opportunityId: 1, studentId: 1 }, { unique: true });
 const outcomeSchema = new Schema({ institutionId: tenant, studentId: { type: Schema.Types.ObjectId, ref: 'StudentProfile', required: true }, personId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, outcomeType: { type: String, enum: ['employed', 'self_employed', 'further_education', 'seeking', 'other'], required: true }, organisation: { type: String, trim: true, maxlength: 180 }, role: { type: String, trim: true, maxlength: 160 }, sector: { type: String, trim: true, maxlength: 120 }, startedAt: Date, recordedAt: { type: Date, default: Date.now } }, { timestamps: true, versionKey: false, strict: 'throw' });
 outcomeSchema.index({ institutionId: 1, studentId: 1, recordedAt: -1 });
-function registered<T>(name: string, schema: Schema): Model<T> { return (mongoose.models[name] as Model<T> | undefined) ?? model<T>(name, schema); }
+function registered<TSchema extends Schema>(name: string, schema: TSchema): Model<InferSchemaType<TSchema>> {
+  return (mongoose.models[name] as Model<InferSchemaType<TSchema>> | undefined)
+    ?? model<InferSchemaType<TSchema>>(name, schema);
+}
 export const GraduationTransitionModel = registered('GraduationTransition', transitionSchema);
 export const GraduateProfileModel = registered('GraduateProfile', graduateProfileSchema);
 export const AlumniProfileModel = registered('AlumniProfile', alumniProfileSchema);

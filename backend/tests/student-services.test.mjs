@@ -34,7 +34,15 @@ test('workflow permits only enumerated state transitions and actor roles', async
   let filter;
   try {
     StudentWorkflowModel.findOneAndUpdate = (query) => { filter = query; return { exec: async () => ({ currentStatus: 'eligible' }) }; };
-    const access = { context: { institutionId: new Types.ObjectId('111111111111111111111111') }, personId: '222222222222222222222222' };
+    const access = {
+      context: { institutionId: new Types.ObjectId('111111111111111111111111') },
+      institutionId: '111111111111111111111111',
+      personId: '222222222222222222222222',
+      membershipId: '444444444444444444444444',
+      roles: ['accommodation_officer'],
+      membershipType: 'administrative_staff',
+      matchedRole: 'accommodation_officer',
+    };
     const result = await transitionStudentWorkflow({ access, resourceType: 'accommodation_application', resourceId: '333333333333333333333333', from: 'submitted', to: 'eligible', action: 'eligibility', actorRole: 'accommodation_officer' });
     assert.equal(result.currentStatus, 'eligible');
     assert.equal(filter.currentStatus, 'submitted');

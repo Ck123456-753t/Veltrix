@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, type Model } from 'mongoose';
+import mongoose, { Schema, model, type InferSchemaType, type Model } from 'mongoose';
 
 const categorySchema = new Schema({ institutionId: { type: Schema.Types.ObjectId, ref: 'Institution', required: true, immutable: true }, code: { type: String, required: true, trim: true, uppercase: true, maxlength: 40 }, name: { type: String, required: true, trim: true, maxlength: 100 }, description: { type: String, trim: true, maxlength: 500 }, active: { type: Boolean, default: true } }, { timestamps: true, versionKey: false, strict: 'throw' });
 categorySchema.index({ institutionId: 1, code: 1 }, { unique: true });
@@ -17,7 +17,10 @@ facilityRequestSchema.index({ institutionId: 1, campusId: 1, facilityId: 1, requ
 const facilityUsageSchema = new Schema({ institutionId: { type: Schema.Types.ObjectId, ref: 'Institution', required: true, immutable: true }, campusId: { type: Schema.Types.ObjectId, ref: 'Campus', required: true }, facilityId: { type: Schema.Types.ObjectId, ref: 'Facility', required: true }, studentId: { type: Schema.Types.ObjectId, ref: 'StudentProfile', required: true }, personId: { type: Schema.Types.ObjectId, ref: 'Person', required: true }, requestId: { type: Schema.Types.ObjectId, ref: 'FacilityRequest', default: null }, checkedInAt: { type: Date, default: Date.now }, checkedOutAt: { type: Date, default: null } }, { timestamps: false, versionKey: false, strict: 'throw' });
 facilityUsageSchema.index({ institutionId: 1, studentId: 1, checkedInAt: -1 });
 facilityUsageSchema.index({ institutionId: 1, facilityId: 1, studentId: 1 }, { unique: true, partialFilterExpression: { checkedOutAt: null }, name: 'one_active_facility_session_per_student' });
-function registered<T>(name: string, schema: Schema): Model<T> { return (mongoose.models[name] as Model<T> | undefined) ?? model<T>(name, schema); }
+function registered<TSchema extends Schema>(name: string, schema: TSchema): Model<InferSchemaType<TSchema>> {
+  return (mongoose.models[name] as Model<InferSchemaType<TSchema>> | undefined)
+    ?? model<InferSchemaType<TSchema>>(name, schema);
+}
 export const FacilityCategoryModel = registered('FacilityCategory', categorySchema);
 export const FacilityModel = registered('Facility', facilitySchema);
 export const FacilityAccessPolicyModel = registered('FacilityAccessPolicy', policySchema);

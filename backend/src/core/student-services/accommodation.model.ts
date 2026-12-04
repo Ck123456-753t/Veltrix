@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, type Model } from 'mongoose';
+import mongoose, { Schema, model, type InferSchemaType, type Model } from 'mongoose';
 
 const residenceSchema = new Schema({ institutionId: { type: Schema.Types.ObjectId, ref: 'Institution', required: true, immutable: true }, campusId: { type: Schema.Types.ObjectId, ref: 'Campus', required: true }, name: { type: String, required: true, trim: true, maxlength: 160 }, code: { type: String, required: true, trim: true, uppercase: true, maxlength: 40 }, address: { type: String, trim: true, maxlength: 500 }, genderPolicy: { type: String, enum: ['any', 'women', 'men', 'institution_defined'], default: 'any' }, status: { type: String, enum: ['active', 'inactive'], default: 'active' }, createdBy: { type: Schema.Types.ObjectId, ref: 'Person', required: true } }, { timestamps: true, versionKey: false, strict: 'throw' });
 residenceSchema.index({ institutionId: 1, campusId: 1, code: 1 }, { unique: true });
@@ -21,7 +21,10 @@ roomAllocationSchema.index({ institutionId: 1, bedId: 1, status: 1 }, { unique: 
 roomAllocationSchema.index({ institutionId: 1, studentId: 1 }, { unique: true, partialFilterExpression: { status: 'active' }, name: 'one_active_room_per_student' });
 roomAllocationSchema.index({ institutionId: 1, campusId: 1, studentId: 1, allocatedAt: -1 });
 
-function registered<T>(name: string, schema: Schema): Model<T> { return (mongoose.models[name] as Model<T> | undefined) ?? model<T>(name, schema); }
+function registered<TSchema extends Schema>(name: string, schema: TSchema): Model<InferSchemaType<TSchema>> {
+  return (mongoose.models[name] as Model<InferSchemaType<TSchema>> | undefined)
+    ?? model<InferSchemaType<TSchema>>(name, schema);
+}
 export const AccommodationResidenceModel = registered('AccommodationResidence', residenceSchema);
 export const AccommodationBlockModel = registered('AccommodationBlock', accommodationBlockSchema);
 export const AccommodationRoomModel = registered('AccommodationRoom', accommodationRoomSchema);

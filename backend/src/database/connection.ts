@@ -16,13 +16,15 @@ export async function connectDatabase(appConfig: AppConfig): Promise<typeof mong
     return connectionPromise;
   }
 
-  connectionPromise = mongoose.connect(appConfig.MONGODB_URI, {
+  const connectionOptions: NonNullable<Parameters<typeof mongoose.connect>[1]> = {
     dbName: appConfig.MONGODB_DB_NAME,
     autoIndex: appConfig.MONGODB_AUTO_INDEX,
     serverSelectionTimeoutMS: 10000,
     maxPoolSize: 20,
     minPoolSize: 1
-  });
+  };
+
+  connectionPromise = mongoose.connect(appConfig.MONGODB_URI, connectionOptions);
 
   try {
     await connectionPromise;

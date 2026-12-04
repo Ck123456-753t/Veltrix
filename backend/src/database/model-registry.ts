@@ -1,4 +1,4 @@
-import mongoose, { type Model } from 'mongoose';
+import mongoose from 'mongoose';
 
 import { PlatformAccountModel } from '../core/platform/platform-account.model.js';
 import { PlatformSessionModel } from '../core/platform/platform-session.model.js';
@@ -59,7 +59,7 @@ import { FacilityCategoryModel, FacilityModel, FacilityAccessPolicyModel, Facili
 import { HostOrganisationModel, AttachmentOpportunityModel, AttachmentEligibilityModel, AttachmentApplicationModel, AttachmentPlacementModel, AttachmentSupervisorModel, AttachmentLogbookModel, AttachmentProgressModel, AttachmentAssessmentModel } from '../core/student-services/attachment.model.js';
 import { GraduationTransitionModel, GraduateProfileModel, AlumniProfileModel, CareerOpportunityModel, GraduateOpportunityApplicationModel, GraduateOutcomeModel } from '../core/student-services/graduate.model.js';
 
-export const VELTRIX_MODELS: Model<any>[] = [
+export const VELTRIX_MODELS = [
   PlatformAccountModel,
   PlatformSessionModel,
   PlatformAuditLogModel,
