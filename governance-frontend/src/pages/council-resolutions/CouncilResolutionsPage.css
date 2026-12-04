@@ -1,0 +1,477 @@
+.council-resolutions-page {
+  max-width: 1550px;
+  margin: 0 auto;
+  color: #172b43;
+}
+
+.resolution-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.resolution-heading h1 {
+  margin: 7px 0;
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.resolution-heading p {
+  color: #748397;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+.resolution-primary,
+.resolution-secondary {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resolution-primary {
+  background: #174b79;
+  color: white;
+}
+
+.resolution-primary:hover {
+  background: #103b62;
+}
+
+.resolution-secondary {
+  background: #eaf0f6;
+  color: #24425f;
+}
+
+.resolution-primary:disabled,
+.resolution-secondary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.resolution-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.resolution-stats article {
+  background: white;
+  border: 1px solid #e5ebf2;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.resolution-stats span {
+  display: block;
+  color: #758398;
+  font-size: 11px;
+}
+
+.resolution-stats strong {
+  display: block;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+.resolution-notice {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  margin-bottom: 17px;
+  background: #eaf3fa;
+  border: 1px solid #d5e5f2;
+  border-radius: 8px;
+  color: #285276;
+  font-size: 13px;
+}
+
+.resolution-notice button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resolution-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.resolution-toolbar input,
+.resolution-toolbar select,
+.resolution-modal input,
+.resolution-modal select,
+.resolution-modal textarea,
+.resolution-progress-form input,
+.resolution-progress-form select,
+.resolution-progress-form textarea,
+.resolution-control-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce4ed;
+  border-radius: 8px;
+  background: white;
+  color: #20344b;
+  font: inherit;
+  outline: none;
+}
+
+.resolution-toolbar input {
+  flex: 1;
+}
+
+.resolution-toolbar select {
+  max-width: 220px;
+}
+
+.resolution-table-wrap {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e5ebf2;
+  border-radius: 13px;
+}
+
+.resolution-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.resolution-table th {
+  padding: 14px;
+  background: #f5f8fb;
+  color: #68788b;
+  font-size: 10px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.resolution-table td {
+  padding: 14px;
+  border-top: 1px solid #edf1f5;
+  font-size: 12px;
+  vertical-align: middle;
+  max-width: 270px;
+  overflow-wrap: anywhere;
+}
+
+.resolution-table td strong,
+.resolution-table td small {
+  display: block;
+}
+
+.resolution-table td small {
+  color: #8491a2;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.resolution-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #edf1f5;
+  color: #536579;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resolution-status.in-progress {
+  background: #e9f1fc;
+  color: #315e91;
+}
+
+.resolution-status.implemented,
+.resolution-status.closed {
+  background: #e4f4eb;
+  color: #247347;
+}
+
+.resolution-status.escalated {
+  background: #fdeaea;
+  color: #a53b3b;
+}
+
+.resolution-status.deferred {
+  background: #fff4dc;
+  color: #95650b;
+}
+
+.resolution-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.resolution-actions button {
+  padding: 6px 9px;
+  border: 1px solid #dce5ee;
+  background: white;
+  color: #285276;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.resolution-overdue {
+  color: #b53e3e;
+  font-weight: 700;
+}
+
+.resolution-empty {
+  text-align: center;
+  padding: 40px !important;
+  color: #7b8999;
+}
+
+.resolution-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: #101c2b99;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 20px 12px;
+}
+
+.resolution-modal,
+.resolution-detail-modal {
+  width: min(820px, 100%);
+  background: white;
+  border-radius: 15px;
+  padding: 24px;
+  margin: auto;
+  box-shadow: 0 20px 70px #0003;
+}
+
+.resolution-detail-modal {
+  width: min(850px, 100%);
+}
+
+.resolution-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.resolution-modal-heading h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+}
+
+.resolution-modal-heading > button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: #edf2f7;
+  color: #304b65;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.resolution-form-grid,
+.resolution-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.resolution-form-grid label,
+.resolution-progress-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #42566c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.resolution-form-grid textarea,
+.resolution-progress-form textarea {
+  resize: vertical;
+}
+
+.resolution-form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.resolution-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-wrap: wrap;
+  border-top: 1px solid #edf1f5;
+  margin-top: 22px;
+  padding-top: 17px;
+}
+
+.resolution-detail-grid {
+  margin-bottom: 20px;
+}
+
+.resolution-detail-grid div {
+  padding: 12px;
+  background: #f5f8fb;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.resolution-detail-grid span,
+.resolution-detail-grid strong {
+  display: block;
+}
+
+.resolution-detail-grid span {
+  color: #7a899a;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.resolution-detail-grid strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.resolution-detail-section {
+  border-top: 1px solid #e9eef3;
+  padding: 17px 0;
+}
+
+.resolution-detail-section h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.resolution-detail-section > p {
+  color: #596a7d;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.resolution-control-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.resolution-control-row label {
+  flex: 1;
+  display: grid;
+  gap: 7px;
+  color: #42566c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.resolution-progress-form {
+  display: grid;
+  gap: 13px;
+  max-width: 650px;
+}
+
+.resolution-progress-form > p {
+  color: #596a7d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.resolution-history-entry {
+  padding: 12px;
+  margin-top: 8px;
+  background: #f6f8fa;
+  border-radius: 8px;
+}
+
+.resolution-history-entry strong,
+.resolution-history-entry small {
+  display: block;
+  font-size: 12px;
+}
+
+.resolution-history-entry p {
+  margin: 7px 0;
+  font-size: 12px;
+  color: #596a7d;
+  line-height: 1.5;
+}
+
+.resolution-history-entry small {
+  margin-top: 5px;
+  color: #8290a0;
+  overflow-wrap: anywhere;
+}
+
+.resolution-verified {
+  padding: 14px;
+  background: #eaf5ee;
+  border-radius: 8px;
+  color: #246c43;
+}
+
+.resolution-verified p {
+  font-size: 13px;
+}
+
+.resolution-verified small {
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .resolution-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .resolution-heading {
+    flex-direction: column;
+  }
+
+  .resolution-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resolution-toolbar {
+    flex-direction: column;
+  }
+
+  .resolution-toolbar select {
+    max-width: none;
+  }
+
+  .resolution-form-grid,
+  .resolution-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resolution-form-grid .full-width {
+    grid-column: auto;
+  }
+
+  .resolution-control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .resolution-modal,
+  .resolution-detail-modal {
+    padding: 17px;
+  }
+}

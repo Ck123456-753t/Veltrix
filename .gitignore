@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vercel/
+
+# Temporary TypeScript diagnostics
+backend/.tmp-build-probe-nocheck/
+backend/.tmp-tsconfig-institutional.json
+
+# Local test and tooling artifacts
+*.tsbuildinfo
+.cache/
+.tmp/
+
+# Ignore dependency folders and symlinks at every level
+**/node_modules

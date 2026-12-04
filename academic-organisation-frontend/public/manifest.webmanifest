@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "VELTRIX Academic Organisation Management",
+  "short_name": "VELTRIX Academic",
+  "description": "Institutional academic hierarchy and organisational management.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#10243a",
+  "categories": ["education", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/academic.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

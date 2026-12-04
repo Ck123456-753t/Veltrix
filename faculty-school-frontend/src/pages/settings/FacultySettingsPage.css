@@ -1,0 +1,232 @@
+.faculty-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  color: var(--text, #172b43);
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.settings-header h1 {
+  margin: 5px 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.settings-header p,
+.settings-section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted, #718096);
+}
+
+.settings-eyebrow {
+  color: var(--muted, #718096);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.settings-faculty,
+.settings-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.settings-faculty select {
+  min-width: 220px;
+}
+
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-card,
+.settings-boundary {
+  padding: 18px;
+  border: 1px solid var(--border, #dce4ed);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+
+.settings-section-heading {
+  margin-bottom: 18px;
+}
+
+.settings-section-heading h2,
+.settings-boundary h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.settings-wide {
+  grid-column: 1 / -1;
+}
+
+.faculty-settings input:not([type="checkbox"]),
+.faculty-settings select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 41px;
+  padding: 9px 10px;
+  border: 1px solid var(--border, #ccd6e1);
+  border-radius: 7px;
+  background: var(--input-bg, #fff);
+  color: var(--text, #172b43);
+  font: inherit;
+  font-size: .9rem;
+}
+
+.faculty-settings small {
+  color: var(--muted, #718096);
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.settings-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border, #e0e6ed);
+  border-radius: 8px;
+  font-size: .87rem;
+  cursor: pointer;
+}
+
+.settings-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary, #285a83);
+}
+
+.settings-hint {
+  display: block;
+  margin-top: 14px;
+}
+
+.settings-boundary ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted, #64748b);
+  font-size: .87rem;
+  line-height: 1.8;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.settings-actions button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid var(--border, #ccd6e1);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.settings-secondary {
+  background: var(--surface, #fff);
+  color: var(--text, #172b43);
+}
+
+.settings-save {
+  border-color: var(--primary, #285a83) !important;
+  background: var(--primary, #285a83);
+  color: white;
+}
+
+.settings-message {
+  padding: 12px 14px;
+  border: 1px solid var(--border, #dce4ed);
+  border-radius: 8px;
+  font-size: .88rem;
+}
+
+.settings-success {
+  background: #e9f7ef;
+  color: #17633a;
+}
+
+.settings-error {
+  background: #fff0ef;
+  color: #a12b24;
+}
+
+.settings-footnote {
+  color: var(--muted, #718096);
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
+.faculty-settings button:focus-visible,
+.faculty-settings input:focus-visible,
+.faculty-settings select:focus-visible {
+  outline: 3px solid #75b7e5;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .settings-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .settings-faculty select {
+    min-width: 0;
+  }
+
+  .settings-fields,
+  .settings-check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-wide {
+    grid-column: auto;
+  }
+
+  .settings-actions {
+    flex-direction: column-reverse;
+  }
+
+  .settings-actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faculty-settings *,
+  .faculty-settings *::before,
+  .faculty-settings *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

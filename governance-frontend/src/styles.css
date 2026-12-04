@@ -1,0 +1,195 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #182b40;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.governance-app {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 275px;
+  background: #10243a;
+  color: #fff;
+  padding: 30px 19px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: #56a8c8;
+}
+
+.brand-caption {
+  color: #9eb4c8;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.sidebar nav {
+  margin-top: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar nav p {
+  color: #8fa9bf;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  margin-bottom: 12px;
+}
+
+.sidebar nav a {
+  padding: 11px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  color: #d5e1ec;
+}
+
+.sidebar nav a:hover {
+  background: #203e5b;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid #30475d;
+  padding-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar-footer span {
+  font-size: 10px;
+  color: #8fa9bf;
+}
+
+.sidebar-footer small {
+  font-size: 11px;
+  color: #d5e1ec;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid #e5ebf1;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.topbar span:last-child {
+  color: #718397;
+}
+
+.workspace {
+  padding: 55px 45px;
+  max-width: 1200px;
+}
+
+.eyebrow {
+  color: #347da4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.workspace h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 15px 0 10px;
+  color: #10243a;
+}
+
+.workspace > p {
+  color: #718397;
+  line-height: 1.7;
+}
+
+.foundation-notice {
+  margin-top: 35px;
+  background: white;
+  border: 1px solid #e2eaf1;
+  border-radius: 10px;
+  padding: 25px;
+  display: grid;
+  gap: 10px;
+  max-width: 700px;
+}
+
+.foundation-notice strong {
+  color: #10243a;
+}
+
+.foundation-notice span {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #718397;
+}
+
+@media (max-width: 760px) {
+  .governance-app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .sidebar nav {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar nav p {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar-footer {
+    margin-top: 20px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .workspace {
+    padding: 30px 18px;
+  }
+}

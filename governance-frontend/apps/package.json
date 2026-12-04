@@ -1,0 +1,1 @@
+{"name":"@veltrix/governance-office-apps","private":true,"type":"module","scripts":{"build:all":"node build-all.mjs"}}

@@ -1,0 +1,272 @@
+.org-history {
+  padding: 28px;
+  color: var(--text, #172b42);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.history-eyebrow {
+  color: #3476a7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.history-header h1 {
+  margin: 7px 0;
+  font-size: 27px;
+}
+
+.history-header p {
+  color: #718096;
+  margin: 0;
+}
+
+.history-count {
+  display: grid;
+  text-align: right;
+  gap: 4px;
+}
+
+.history-count strong {
+  font-size: 28px;
+}
+
+.history-count span,
+.history-summary span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.history-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.history-summary article,
+.history-panel {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e4eaf0);
+  border-radius: 13px;
+}
+
+.history-summary article {
+  padding: 18px;
+  display: grid;
+  gap: 9px;
+}
+
+.history-summary strong {
+  font-size: 24px;
+}
+
+.history-panel {
+  padding: 20px;
+}
+
+.history-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.history-toolbar input,
+.history-toolbar select {
+  min-height: 43px;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.history-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-toolbar select {
+  min-width: 180px;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 55px 20px;
+  color: #718096;
+}
+
+.history-empty-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.history-empty h3 {
+  color: var(--text, #172b42);
+  margin: 0 0 8px;
+}
+
+.history-empty p {
+  max-width: 440px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+.history-timeline {
+  max-width: 950px;
+}
+
+.history-entry {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.history-marker {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.history-marker::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: -22px;
+  width: 2px;
+  background: #dce6ef;
+}
+
+.history-entry:last-child .history-marker::after {
+  display: none;
+}
+
+.history-marker span {
+  width: 11px;
+  height: 11px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #3476a7;
+  border: 3px solid #e4f0f8;
+  z-index: 1;
+}
+
+.history-entry-card {
+  border: 1px solid #e4eaf0;
+  border-radius: 11px;
+  padding: 17px;
+}
+
+.history-entry-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.history-entry-top h3 {
+  margin: 7px 0 0;
+  font-size: 16px;
+}
+
+.history-type {
+  color: #3476a7;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.history-entry time {
+  color: #718096;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.history-entry-card > p {
+  color: #64748b;
+  line-height: 1.6;
+  margin: 13px 0;
+}
+
+.history-movement {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #f5f8fb;
+  border-radius: 8px;
+}
+
+.history-movement div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.history-movement small,
+.history-meta {
+  color: #718096;
+  font-size: 11px;
+}
+
+.history-movement strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.history-meta {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .org-history {
+    padding: 17px;
+  }
+
+  .history-header {
+    align-items: flex-start;
+  }
+
+  .history-header h1 {
+    font-size: 22px;
+  }
+
+  .history-count {
+    display: none;
+  }
+
+  .history-summary {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .history-summary article {
+    padding: 14px;
+  }
+
+  .history-toolbar {
+    flex-direction: column;
+  }
+
+  .history-toolbar select {
+    width: 100%;
+  }
+
+  .history-entry-top {
+    flex-direction: column;
+  }
+
+  .history-movement {
+    flex-wrap: wrap;
+  }
+}

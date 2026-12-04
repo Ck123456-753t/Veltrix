@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "VELTRIX Faculty and School Management",
+  "short_name": "VELTRIX Faculty",
+  "description": "Faculty, school and college administration workspace",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#10243a",
+  "background_color": "#f4f7fb",
+  "icons": [
+    {
+      "src": "/icons/faculty.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

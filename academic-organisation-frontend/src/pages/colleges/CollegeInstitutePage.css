@@ -1,0 +1,341 @@
+.college-page {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--text, #17283b);
+}
+
+.college-header,
+.college-profile-heading,
+.college-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.college-eyebrow {
+  color: #3476a7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.college-header h1 {
+  margin: 8px 0;
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.college-header p,
+.college-profile-heading p {
+  color: #758397;
+  margin: 0;
+}
+
+.college-primary {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  background: #245f91;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.college-message {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 12px 15px;
+  border: 1px solid #b8d6ed;
+  border-radius: 9px;
+  background: #edf6fc;
+  color: #245f91;
+}
+
+.college-message button,
+.college-form-heading button {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.college-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.college-metrics article,
+.college-panel,
+.college-profile {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e3e9ef);
+  border-radius: 12px;
+}
+
+.college-metrics article {
+  padding: 18px;
+}
+
+.college-metrics span,
+.college-profile-grid span,
+.college-description span {
+  display: block;
+  color: #7b8999;
+  font-size: 12px;
+}
+
+.college-metrics strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 26px;
+}
+
+.college-panel {
+  overflow: hidden;
+}
+
+.college-toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 17px;
+  border-bottom: 1px solid var(--border, #e3e9ef);
+}
+
+.college-toolbar input,
+.college-toolbar select,
+.college-form input,
+.college-form select,
+.college-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d9e1e9;
+  border-radius: 8px;
+  background: var(--card, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.college-toolbar input {
+  flex: 1;
+}
+
+.college-toolbar select {
+  max-width: 190px;
+}
+
+.college-table-wrap {
+  overflow-x: auto;
+}
+
+.college-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.college-table th,
+.college-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid var(--border, #e8edf2);
+  text-align: left;
+  font-size: 13px;
+}
+
+.college-table th {
+  background: #f6f8fa;
+  color: #68798b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.college-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #286b9f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.college-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.college-actions button,
+.college-profile-heading > button,
+.college-form-actions > button:first-child {
+  border: 1px solid #dce4ec;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.college-actions .college-delete {
+  color: #b43d3d;
+}
+
+.college-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eef2f6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.college-status.active {
+  background: #e5f5ec;
+  color: #267449;
+}
+
+.college-status.inactive {
+  background: #fff4df;
+  color: #95651a;
+}
+
+.college-status.closed {
+  background: #fce9e9;
+  color: #a33c3c;
+}
+
+.college-empty {
+  padding: 35px !important;
+  color: #8190a0;
+  text-align: center !important;
+}
+
+.college-profile {
+  margin-top: 22px;
+  padding: 22px;
+}
+
+.college-profile h2,
+.college-form h2 {
+  margin: 7px 0;
+}
+
+.college-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.college-profile-grid strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.college-description {
+  padding-top: 17px;
+  border-top: 1px solid var(--border, #e3e9ef);
+}
+
+.college-description p {
+  color: #68798b;
+  line-height: 1.6;
+}
+
+.college-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: #101d2bb8;
+}
+
+.college-form {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+  background: var(--card, #fff);
+  color: var(--text, #17283b);
+}
+
+.college-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.college-form-grid label {
+  display: grid;
+  gap: 7px;
+  color: #69798a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.college-form-grid .college-full {
+  grid-column: 1 / -1;
+}
+
+.college-form textarea {
+  resize: vertical;
+}
+
+.college-form-error {
+  color: #b43d3d;
+  font-size: 13px;
+}
+
+.college-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .college-page {
+    padding: 17px;
+  }
+
+  .college-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .college-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .college-toolbar {
+    flex-direction: column;
+  }
+
+  .college-toolbar select {
+    max-width: none;
+  }
+
+  .college-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .college-form-grid,
+  .college-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .college-form-grid .college-full {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "veltrix-institutional-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run build && node --watch dist/server.js",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:volume04": "node --test tests/volume-04-test-database.test.mjs && node tests/helpers/volume04-test-database-preflight.mjs && node --test tests/volume-04-student-services.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "platform:bootstrap-owner": "npm run build && node dist/core/platform/bootstrap-platform-owner.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.0.1",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/rate-limit": "^10.3.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "mongoose": "^8.9.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "mongodb-memory-server": "^11.4.0",
+    "typescript": "^5.7.2"
+  }
+}

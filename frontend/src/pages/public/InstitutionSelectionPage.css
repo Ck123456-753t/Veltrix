@@ -1,0 +1,255 @@
+.institution-select-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f7fa;
+  color: #10243a;
+  font-family: "DM Sans", sans-serif;
+}
+
+.institution-select-header {
+  min-height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #07182b;
+}
+
+.institution-select-brand {
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.institution-select-brand span {
+  color: #ed762b;
+}
+
+.institution-select-signout {
+  color: #d5e0eb;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.institution-select-content {
+  width: min(100% - 36px, 720px);
+  margin: 65px auto;
+}
+
+.institution-select-intro {
+  margin-bottom: 30px;
+}
+
+.institution-select-eyebrow {
+  margin: 0 0 10px;
+  color: #ed762b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.institution-select-intro h1 {
+  margin: 0;
+  color: #10243a;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 5vw, 38px);
+  letter-spacing: -1.2px;
+}
+
+.institution-select-intro > p:last-child {
+  max-width: 600px;
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.institution-select-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #dce4ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #64748b;
+}
+
+.institution-select-search span {
+  font-size: 25px;
+}
+
+.institution-select-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #10243a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.institution-select-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.institution-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid #dce4ec;
+  border-radius: 11px;
+  background: #fff;
+  color: #10243a;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.institution-option:hover {
+  border-color: #7899b6;
+}
+
+.institution-option.selected {
+  border: 2px solid #1d527d;
+  padding: 18px;
+  background: #edf4fa;
+}
+
+.institution-option-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #123b61;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.institution-option-details {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  flex: 1;
+}
+
+.institution-option-details strong {
+  font-size: 14px;
+}
+
+.institution-option-details > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.institution-option-details small {
+  color: #8a98a8;
+  font-size: 11px;
+}
+
+.institution-option-check {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8edf2;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.institution-option.selected .institution-option-check {
+  background: #1d527d;
+}
+
+.institution-empty {
+  padding: 30px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.institution-empty p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.institution-select-message {
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #fff4eb;
+  color: #a64c13;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.institution-continue {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 23px;
+  padding: 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #123b61;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.institution-continue:hover {
+  background: #1d527d;
+}
+
+.institution-select-help {
+  max-width: 570px;
+  margin: 20px auto 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.institution-select-footer {
+  margin-top: auto;
+  padding: 23px 15px;
+  border-top: 1px solid #e1e8ef;
+  color: #8290a0;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .institution-select-content {
+    margin: 42px auto;
+  }
+
+  .institution-option {
+    padding: 15px;
+    gap: 11px;
+  }
+
+  .institution-option.selected {
+    padding: 14px;
+  }
+}

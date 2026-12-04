@@ -1,0 +1,477 @@
+.submissions-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.submissions-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.submissions-eyebrow {
+  color: #367ca5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.submissions-top h2 {
+  margin: 8px 0;
+  color: #193b5a;
+  font-size: 24px;
+}
+
+.submissions-top p,
+.submission-table-heading p,
+.submission-form-heading p {
+  margin: 0;
+  color: #8190a0;
+  font-size: 12px;
+}
+
+.submission-primary,
+.submission-cancel {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.submission-primary {
+  background: #285a83;
+  color: white;
+}
+
+.submission-primary:hover {
+  background: #193f60;
+}
+
+.submission-cancel {
+  background: #edf2f6;
+  color: #36536d;
+}
+
+.submission-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.submission-stats article {
+  background: white;
+  border: 1px solid #e5ebf1;
+  border-radius: 9px;
+  padding: 17px;
+}
+
+.submission-stats strong,
+.submission-stats span {
+  display: block;
+}
+
+.submission-stats strong {
+  color: #193b5a;
+  font-size: 24px;
+}
+
+.submission-stats span {
+  color: #8190a0;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.submission-message {
+  background: #edf6f2;
+  color: #28684f;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.submission-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(145px, 190px));
+  gap: 10px;
+}
+
+.submission-toolbar input,
+.submission-toolbar select,
+.submission-form input,
+.submission-form select,
+.submission-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce4ec;
+  border-radius: 7px;
+  padding: 11px;
+  background: white;
+  color: #203247;
+  font: inherit;
+  font-size: 12px;
+}
+
+.submission-form,
+.submission-table-wrap {
+  background: white;
+  border: 1px solid #e5ebf1;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.submission-form-heading,
+.submission-table-heading,
+.submission-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.submission-form-heading h3,
+.submission-table-heading h3,
+.submission-modal-heading h3 {
+  margin: 0 0 6px;
+  color: #203b55;
+  font-size: 16px;
+}
+
+.submission-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.submission-form label {
+  display: block;
+  color: #50657a;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.submission-form label input,
+.submission-form label select,
+.submission-form label textarea {
+  display: block;
+  margin-top: 7px;
+}
+
+.submission-form label small {
+  display: block;
+  margin-top: 6px;
+  color: #8796a5;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.submission-form textarea {
+  resize: vertical;
+}
+
+.submission-wide {
+  grid-column: 1 / -1;
+}
+
+.submission-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.submission-table-wrap {
+  overflow-x: auto;
+}
+
+.submission-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 11px;
+}
+
+.submission-table th {
+  background: #f4f7fa;
+  color: #63788d;
+  padding: 12px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.submission-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #50657a;
+  vertical-align: middle;
+}
+
+.submission-table td strong,
+.submission-table td small {
+  display: block;
+}
+
+.submission-table td strong {
+  color: #29445e;
+}
+
+.submission-table td small {
+  color: #8998a7;
+  margin-top: 4px;
+}
+
+.submission-status {
+  display: inline-block;
+  max-width: 190px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #edf2f6;
+  color: #526b81;
+  line-height: 1.4;
+}
+
+.submission-status.approved {
+  background: #e8f5ef;
+  color: #28734f;
+}
+
+.submission-status.rejected {
+  background: #fceeee;
+  color: #a43e3e;
+}
+
+.submission-status.returned-for-correction,
+.submission-status.deferred {
+  background: #fff4df;
+  color: #8b6427;
+}
+
+.submission-row-actions {
+  white-space: nowrap;
+}
+
+.submission-row-actions button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #285a83;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 9px;
+  padding: 4px 0;
+}
+
+.submission-row-actions .submission-danger {
+  color: #b34c4c;
+}
+
+.submission-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #8190a0 !important;
+}
+
+.submission-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(13, 31, 48, 0.58);
+}
+
+.submission-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+}
+
+.submission-modal-heading {
+  border-bottom: 1px solid #e8edf2;
+  padding-bottom: 15px;
+}
+
+.submission-modal-heading h3 {
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+.submission-modal-heading p {
+  margin: 0;
+  color: #8190a0;
+  font-size: 11px;
+}
+
+.submission-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.submission-detail-grid div {
+  min-width: 0;
+}
+
+.submission-detail-grid span,
+.submission-detail-grid strong {
+  display: block;
+}
+
+.submission-detail-grid span {
+  color: #8190a0;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.submission-detail-grid strong {
+  color: #29445e;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.submission-detail-grid p {
+  color: #50657a;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+
+.submission-detail-wide {
+  grid-column: 1 / -1;
+}
+
+.submission-modal h4 {
+  color: #29445e;
+  font-size: 12px;
+  margin: 18px 0 9px;
+}
+
+.submission-document-list {
+  padding-left: 20px;
+  color: #50657a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.submission-muted {
+  color: #8190a0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.submission-history {
+  display: grid;
+  gap: 10px;
+}
+
+.submission-history article {
+  padding: 12px;
+  border: 1px solid #e8edf2;
+  border-radius: 7px;
+}
+
+.submission-history strong,
+.submission-history span {
+  display: block;
+}
+
+.submission-history strong {
+  color: #29445e;
+  font-size: 12px;
+}
+
+.submission-history span {
+  color: #8190a0;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.submission-history p {
+  color: #50657a;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+
+.submission-approval-record {
+  padding: 12px;
+  background: #f4f7fa;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-size: 10px;
+  color: #36536d;
+}
+
+.submission-alert {
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff5e8;
+  color: #855b22;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .submission-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .submission-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .submissions-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .submission-toolbar,
+  .submission-form-grid,
+  .submission-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .submission-wide,
+  .submission-detail-wide {
+    grid-column: auto;
+  }
+
+  .submission-stats {
+    gap: 8px;
+  }
+
+  .submission-stats article {
+    padding: 12px;
+  }
+
+  .submission-stats strong {
+    font-size: 20px;
+  }
+
+  .submission-stats span {
+    font-size: 10px;
+  }
+
+  .submission-form,
+  .submission-table-wrap {
+    padding: 14px;
+  }
+
+  .submission-modal {
+    padding: 16px;
+  }
+}

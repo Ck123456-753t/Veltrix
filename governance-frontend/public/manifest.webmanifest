@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "VELTRIX Governance and Executive Administration",
+  "short_name": "VELTRIX Governance",
+  "description": "Institutional governance, executive administration and university oversight.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#10243a",
+  "categories": [
+    "business",
+    "productivity",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/governance.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
